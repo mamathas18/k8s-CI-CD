@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydockerweb-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mydockerweb
+  template:
+    metadata:
+      labels:
+        app: mydockerweb
+    spec:
+      containers:
+      - name: mydockerweb
+        image: mamathas08/mydockerweb:v1
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: "0.02m"
+          limits:
+            cpu: "10m"
